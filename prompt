@@ -1,0 +1,471 @@
+Build a production-grade, cloud-native, open-source DevSecOps platform focused on automated vulnerability scanning, threat monitoring, log analysis, observability, and GitOps-based Kubernetes deployments.
+
+The project must be fully containerized, Kubernetes-native, portable, and deployable both locally (K3s/Minikube) and on cloud Kubernetes providers (AWS EKS, GKE, AKS, DigitalOcean Kubernetes, etc).
+
+The system should follow real-world DevOps, SRE, and DevSecOps architecture patterns.
+
+==================================================
+CORE GOAL
+==================================================
+
+The platform should allow users to:
+
+- Submit IP addresses
+- Submit domains
+- Submit URLs
+- Submit Docker image names
+- View scan history
+- View vulnerabilities
+- View CVEs
+- Analyze logs
+- Monitor infrastructure
+- Receive alerts
+- Observe cluster metrics
+- Run distributed scans through Kubernetes Jobs
+
+The architecture must be scalable, modular, asynchronous, and cloud-agnostic.
+
+==================================================
+TECH STACK
+==================================================
+
+Frontend:
+- React
+- TypeScript
+- TailwindCSS
+- shadcn/ui
+
+Backend:
+- FastAPI
+- Python 3.12+
+- SQLAlchemy
+- Pydantic
+- Alembic
+
+Database:
+- Supabase PostgreSQL
+
+Queue / Async Workers:
+- Redis
+- Celery
+
+Containerization:
+- Docker
+
+Kubernetes:
+- K3s for local development
+- Kubernetes manifests
+- Helm charts
+
+GitOps:
+- ArgoCD
+
+CI/CD:
+- GitHub Actions
+
+Monitoring:
+- Prometheus
+- Grafana
+
+Logging:
+- Loki
+- Promtail
+
+Security Tools:
+- Nmap
+- Trivy
+- OWASP ZAP
+- Nikto
+
+Ingress:
+- Traefik
+
+Optional Advanced Security:
+- Falco
+- Wazuh
+- Suricata
+
+==================================================
+ARCHITECTURE REQUIREMENTS
+==================================================
+
+Design the project as a distributed microservice architecture.
+
+Frontend communicates only with backend API.
+
+Backend should:
+- validate requests
+- queue scan jobs
+- create Kubernetes Jobs dynamically
+- collect results
+- store findings in PostgreSQL
+- expose REST API endpoints
+- expose WebSocket updates for live scan progress
+
+Scanners should NEVER run directly inside API containers.
+
+Each scan should run in isolated Kubernetes Jobs.
+
+==================================================
+SCAN FLOW
+==================================================
+
+Flow:
+
+User submits target
+    ↓
+FastAPI receives request
+    ↓
+Validation layer
+    ↓
+Task enters Redis queue
+    ↓
+Celery worker creates Kubernetes Job
+    ↓
+Scanner pod launches
+    ↓
+Scan executes
+    ↓
+Results parsed
+    ↓
+Results stored in PostgreSQL
+    ↓
+Frontend displays dashboard updates
+    ↓
+Alerts generated for critical findings
+
+==================================================
+SCANNING FEATURES
+==================================================
+
+Nmap:
+- Port scanning
+- Service detection
+- OS detection
+- Version detection
+
+Trivy:
+- Docker image scanning
+- CVE scanning
+- Severity classification
+
+OWASP ZAP:
+- Basic web vulnerability scanning
+- Passive scanning
+- Spider crawling
+
+Nikto:
+- Web server vulnerability detection
+
+All scan results must include:
+- severity
+- timestamps
+- CVEs
+- remediation suggestions
+
+==================================================
+BACKEND REQUIREMENTS
+==================================================
+
+Use FastAPI best practices.
+
+Structure:
+
+backend/
+├── api/
+├── auth/
+├── models/
+├── schemas/
+├── services/
+├── scanners/
+├── kubernetes/
+├── workers/
+├── alerts/
+├── monitoring/
+├── database/
+├── core/
+└── utils/
+
+Requirements:
+- JWT authentication
+- Role-based access control
+- Async endpoints
+- Swagger docs
+- OpenAPI support
+- Proper error handling
+- Structured logging
+- Environment-variable configuration
+- Kubernetes-ready configuration
+- Healthcheck endpoints
+- Metrics endpoints
+
+==================================================
+FRONTEND REQUIREMENTS
+==================================================
+
+Build a modern security operations dashboard.
+
+Pages:
+- Login
+- Dashboard
+- New Scan
+- Scan Results
+- Vulnerabilities
+- Logs
+- Alerts
+- Infrastructure Monitoring
+- Settings
+
+Dashboard widgets:
+- Total scans
+- Active scans
+- Critical vulnerabilities
+- CVE severity charts
+- Cluster health
+- Pod health
+- CPU/memory usage
+- Threat detections
+
+Frontend requirements:
+- Responsive UI
+- Dark mode
+- Live updates using WebSockets
+- Charts using Recharts
+- Table filtering/search
+- Professional SOC-style dashboard
+
+==================================================
+DATABASE REQUIREMENTS
+==================================================
+
+Use PostgreSQL via Supabase.
+
+Tables:
+- users
+- scans
+- vulnerabilities
+- findings
+- alerts
+- logs
+- scanner_jobs
+- infrastructure_metrics
+
+Use Alembic migrations.
+
+==================================================
+KUBERNETES REQUIREMENTS
+==================================================
+
+Everything must be Kubernetes-native.
+
+Provide:
+- deployments
+- services
+- ingress
+- configmaps
+- secrets
+- persistent volume claims
+- namespaces
+- RBAC
+- horizontal pod autoscaling
+
+Use Helm charts.
+
+Structure:
+
+helm/
+├── frontend-chart/
+├── backend-chart/
+├── scanner-chart/
+├── monitoring-chart/
+
+Must support:
+- local K3s deployment
+- production cloud deployment
+
+==================================================
+MONITORING REQUIREMENTS
+==================================================
+
+Integrate Prometheus and Grafana.
+
+Monitor:
+- API latency
+- request counts
+- scan durations
+- pod CPU/memory
+- worker health
+- queue depth
+- Kubernetes cluster metrics
+
+Provide prebuilt Grafana dashboards.
+
+==================================================
+LOGGING REQUIREMENTS
+==================================================
+
+Use Loki + Promtail.
+
+Collect:
+- backend logs
+- scanner logs
+- Kubernetes logs
+- ingress logs
+
+Implement searchable log dashboard.
+
+==================================================
+ALERTING REQUIREMENTS
+==================================================
+
+Implement alerts for:
+- critical vulnerabilities
+- failed scans
+- pod crashes
+- suspicious activity
+- high CPU/memory
+
+Support:
+- Discord webhooks
+- Telegram alerts
+- Email alerts
+
+==================================================
+DEVSECOPS REQUIREMENTS
+==================================================
+
+CI/CD pipeline using GitHub Actions.
+
+Pipeline should:
+- lint code
+- run tests
+- build Docker images
+- run Trivy scans
+- detect secrets using Gitleaks
+- push images to DockerHub
+- update Helm charts
+- trigger ArgoCD sync
+
+==================================================
+ARGOCD REQUIREMENTS
+==================================================
+
+Implement GitOps workflows.
+
+ArgoCD should:
+- monitor Git repo
+- auto-sync deployments
+- support rollback
+- support environment overlays
+
+==================================================
+INFRASTRUCTURE REQUIREMENTS
+==================================================
+
+Must support:
+
+Local:
+- Docker Compose
+- K3s
+
+Cloud:
+- EKS
+- GKE
+- AKS
+- generic Kubernetes clusters
+
+No hardcoded localhost dependencies.
+
+Use environment variables everywhere.
+
+==================================================
+SECURITY REQUIREMENTS
+==================================================
+
+- JWT auth
+- Password hashing
+- Kubernetes secrets
+- RBAC
+- Container security best practices
+- Non-root containers
+- Secure headers
+- Input validation
+- Rate limiting
+
+==================================================
+PROJECT STRUCTURE
+==================================================
+
+project/
+├── frontend/
+├── backend/
+├── scanners/
+├── kubernetes/
+├── helm/
+├── argocd/
+├── monitoring/
+├── scripts/
+├── docs/
+├── docker-compose.yml
+└── README.md
+
+==================================================
+DOCUMENTATION REQUIREMENTS
+==================================================
+
+Generate:
+- architecture diagrams
+- setup instructions
+- local deployment guide
+- Kubernetes deployment guide
+- GitOps guide
+- screenshots
+- API documentation
+- troubleshooting section
+
+README must look production-grade.
+
+==================================================
+DEPLOYMENT REQUIREMENTS
+==================================================
+
+Frontend deployable to:
+- Vercel
+
+Backend deployable to:
+- Render
+
+Kubernetes stack deployable locally via:
+- K3s
+
+Everything should also be portable to cloud Kubernetes.
+
+==================================================
+IMPORTANT ENGINEERING REQUIREMENTS
+==================================================
+
+- Cloud-agnostic architecture
+- Infrastructure portability
+- Stateless services
+- Scalable design
+- Async task processing
+- Kubernetes-native design
+- Production-grade patterns
+- Observability-first architecture
+- Security-first architecture
+- Modular codebase
+- Enterprise-style folder structure
+
+==================================================
+FINAL GOAL
+==================================================
+
+The final product should resemble a real-world enterprise DevSecOps and Security Monitoring platform suitable for:
+- DevOps portfolios
+- Security engineering portfolios
+- SRE portfolios
+- Cloud engineering portfolios
+- DevSecOps interviews
+- Platform engineering interviews
+
+The platform should look modern, highly technical, scalable, and production-grade.

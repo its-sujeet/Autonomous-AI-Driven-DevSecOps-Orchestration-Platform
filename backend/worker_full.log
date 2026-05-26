@@ -1,0 +1,90 @@
+ 
+ -------------- celery@anon v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.9+kali-amd64-x86_64-with-glibc2.42 2026-05-15 00:22:45
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         sentinel:0x7f550611a7b0
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . app.workers.main.run_scan_task
+
+[2026-05-15 00:22:45,234: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-05-15 00:22:45,238: INFO/MainProcess] mingle: searching for neighbors
+[2026-05-15 00:22:46,254: WARNING/MainProcess] /run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/pyth[2026-05-15 00:22:49,383: INFO/MainProcess] Task app.workers.main.run_scan_task[c4f9b7a6-ff58-4180-94f8-8420307dac61] received
+[2026-05-15 00:22:49,492: INFO/ForkPoolWorker-1] Loading local K8s config from /run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/k3s_config.yaml...
+[2026-05-15 00:22:49,505: INFO/ForkPoolWorker-1] Kubernetes API successfully initialized.
+[2026-0
+worker: Warm shutdown (MainProcess)
+r-1] Initiating Neural Recon for scan 63...
+[2026-05-15 00:22:49,510: INFO/ForkPoolWorker-1] Creating scan job: deep-eye for http://testphp.vulnweb.com with extra_env: {'SENTINEL_ENABLED_CHECKS': 'none', 'SENTINEL_TARGET_URL': 'http://testphp.vulnweb.com', 'PHASE': 'RECON'}
+[2026-05-15 00:22:49,550: INFO/ForkPoolWorker-1] K8s job created: deep-eye-1778784769-recon
+[2026-05-15 00:22:49,550: INFO/ForkPoolWorker-1] Waiting for K8s job deep-eye-1778784769-recon...
+[2026-05-15 00:22:50,641: ERROR/ForkPoolWorker-1] Error fetching logs from pod deep-eye-1778784769-recon-qn9qh: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '9b4628b4-fb58-4fc4-9f98-c18e48309406', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Thu, 14 May 2026 18:52:50 GMT', 'Content-Length': '219'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"deep-eye\" in pod \"deep-eye-1778784769-recon-qn9qh\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-15 00:22:52,662: ERROR/ForkPoolWorker-1] Error fetching logs from pod deep-eye-1778784769-recon-qn9qh: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '4d686297-30e3-4276-8a2b-d46ff2bb3db8', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Thu, 14 May 2026 18:52:52 GMT', 'Content-Length': '219'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"deep-eye\" in pod \"deep-eye-1778784769-recon-qn9qh\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-15 00:22:54,671: ERROR/ForkPoolWorker-1] Error fetching logs from pod deep-eye-1778784769-recon-qn9qh: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '49c5407c-381b-4348-a8f4-e750ba580492', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Thu, 14 May 2026 18:52:54 GMT', 'Content-Length': '219'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"deep-eye\" in pod \"deep-eye-1778784769-recon-qn9qh\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-15 00:25:28,297: INFO/ForkPoolWorker-1] Recon complete. Found 1 URLs. Starting Parallel Strikes...
+[2026-05-15 00:25:28,302: INFO/ForkPoolWorker-1] Creating scan job: deep-eye for http://testphp.vulnweb.com with extra_env: {'SENTINEL_ENABLED_CHECKS': 'sql_injection,command_injection,xxe,ssrf,xml_injection,ldap_injection,ssti', 'SENTINEL_TARGET_URL': 'http://testphp.vulnweb.com', 'SENTINEL_URLS': 'http://testphp.vulnweb.com', 'STRIKE_GROUP': 'Injection', 'PHASE': 'STRIKE'}
+[2026-05-15 00:25:28,314: INFO/ForkPoolWorker-1] K8s job created: deep-eye-1778784928-injection
+[2026-05-15 00:25:28,315: INFO/ForkPoolWorker-1] Dispatched Injection Strike Pod: deep-eye-1778784928-injection
+[2026-05-15 00:25:28,315: INFO/ForkPoolWorker-1] Creating scan job: deep-eye for http://testphp.vulnweb.com with extra_env: {'SENTINEL_ENABLED_CHECKS': 'authentication_bypass,broken_authentication,jwt_vulnerabilities,api_vulnerabilities,graphql_vulnerabilities', 'SENTINEL_TARGET_URL': 'http://testphp.vulnweb.com', 'SENTINEL_URLS': 'http://testphp.vulnweb.com', 'STRIKE_GROUP': 'Access', 'PHASE': 'STRIKE'}
+[2026-05-15 00:25:28,325: INFO/ForkPoolWorker-1] K8s job created: deep-eye-1778784928-access
+[2026-05-15 00:25:28,325: INFO/ForkPoolWorker-1] Dispatched Access Strike Pod: deep-eye-1778784928-access
+[2026-05-15 00:25:28,325: INFO/ForkPoolWorker-1] Creating scan job: deep-eye for http://testphp.vulnweb.com with extra_env: {'SENTINEL_ENABLED_CHECKS': 'xss,csrf,open_redirect,cors_misconfiguration,crlf_injection,host_header_injection', 'SENTINEL_TARGET_URL': 'http://testphp.vulnweb.com', 'SENTINEL_URLS': 'http://testphp.vulnweb.com', 'STRIKE_GROUP': 'Frontend', 'PHASE': 'STRIKE'}
+[2026-05-15 00:25:28,337: INFO/ForkPoolWorker-1] K8s job created: deep-eye-1778784928-frontend
+[2026-05-15 00:25:28,337: INFO/ForkPoolWorker-1] Dispatched Frontend Strike Pod: deep-eye-1778784928-frontend
+[2026-05-15 00:25:28,337: INFO/ForkPoolWorker-1] Creating scan job: deep-eye for http://testphp.vulnweb.com with extra_env: {'SENTINEL_ENABLED_CHECKS': 'path_traversal,lfi,rfi,security_misconfiguration,information_disclosure,sensitive_data_exposure,api_security,business_logic,file_upload,websocket,anomaly_detector', 'SENTINEL_TARGET_URL': 'http://testphp.vulnweb.com', 'SENTINEL_URLS': 'http://testphp.vulnweb.com', 'STRIKE_GROUP': 'System', 'PHASE': 'STRIKE'}
+[2026-05-15 00:25:28,349: INFO/ForkPoolWorker-1] K8s job created: deep-eye-1778784928-system
+[2026-05-15 00:25:28,349: INFO/ForkPoolWorker-1] Dispatched System Strike Pod: deep-eye-1778784928-system
+[2026-05-15 00:25:28,349: INFO/ForkPoolWorker-1] Waiting for strike pod deep-eye-1778784928-injection...
+[2026-05-15 00:25:28,349: INFO/ForkPoolWorker-1] Waiting for K8s job deep-eye-1778784928-injection...
+[2026-05-15 00:25:29,764: ERROR/ForkPoolWorker-1] Error fetching logs from pod deep-eye-1778784928-injection-f4zj8: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '22968f86-459c-4cac-b535-40b94e0f50e1', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Thu, 14 May 2026 18:55:29 GMT', 'Content-Length': '223'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"deep-eye\" in pod \"deep-eye-1778784928-injection-f4zj8\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-15 00:29:13,343: INFO/ForkPoolWorker-1] Waiting for strike pod deep-eye-1778784928-access...
+[2026-05-15 00:29:13,344: INFO/ForkPoolWorker-1] Waiting for K8s job deep-eye-1778784928-access...
+[2026-05-15 00:29:13,390: INFO/ForkPoolWorker-1] Waiting for strike pod deep-eye-1778784928-frontend...
+[2026-05-15 00:29:13,390: INFO/ForkPoolWorker-1] Waiting for K8s job deep-eye-1778784928-frontend...
+[2026-05-15 00:29:19,521: INFO/ForkPoolWorker-1] Waiting for strike pod deep-eye-1778784928-system...
+[2026-05-15 00:29:19,522: INFO/ForkPoolWorker-1] Waiting for K8s job deep-eye-1778784928-system...
+[2026-05-15 00:29:21,665: WARNING/ForkPoolWorker-1] Raw data too long (338753 chars). Truncating to 100000 chars.
+[2026-05-15 00:29:22,646: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-15 00:29:22,646: ERROR/ForkPoolWorker-1] Model deepseek-ai/deepseek-v3.1-terminus is unavailable. Adding to blacklist.
+[2026-05-15 00:32:03,342: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-05-15 00:32:03,398: INFO/ForkPoolWorker-1] No webhook URL configured for notifications.
+[2026-05-15 00:32:03,407: INFO/ForkPoolWorker-1] Task app.workers.main.run_scan_task[c4f9b7a6-ff58-4180-94f8-8420307dac61] succeeded in 554.0225890470028s: None
+
+worker: Warm shutdown (MainProcess)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     [2026-05-15 00:24:32,003: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-15 00:24:32,003: INFO/ForkPoolWorker-1] Retrying request to /chat/completions in 0.418843 seconds
+[2026-05-15 00:26:52,176: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-05-15 00:26:52,193: INFO/ForkPoolWorker-1] No webhook URL configured for notifications.
+[2026-05-15 00:26:52,196: INFO/ForkPoolWorker-1] Task app.workers.main.run_scan_task[deec3f81-caff-4104-a6a5-f43bc4e5ee3c] succeeded in 921.6379472849985s: None
+
+worker: Warm shutdown (MainProcess)

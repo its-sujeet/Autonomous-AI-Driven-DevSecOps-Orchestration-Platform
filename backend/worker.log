@@ -1,0 +1,478 @@
+ 
+ -------------- celery@anon v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.9+kali-amd64-x86_64-with-glibc2.42 2026-05-17 14:14:25
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         sentinel:0x7f758594e7b0
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . app.workers.main.run_scan_task
+
+[2026-05-17 14:14:25,595: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-05-17 14:14:25,600: INFO/MainProcess] mingle: searching for neighbors
+[2026-05-17 14:14:26,610: INFO/MainProcess] mingle: all alone
+[2026-05-17 14:14:26,665: INFO/MainProcess] celery@anon ready.
+[2026-05-17 14:16:51,226: INFO/MainProcess] Task app.workers.main.run_scan_task[b58cce0c-9234-4b69-a556-4f5ae08a45bb] received
+[2026-05-17 14:16:51,338: INFO/ForkPoolWorker-1] Loading local K8s config from /run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/k3s_config.yaml...
+[2026-05-17 14:16:51,349: INFO/ForkPoolWorker-1] Kubernetes API successfully initialized.
+[2026-05-17 14:16:51,352: INFO/ForkPoolWorker-1] Creating scan job: zap for http://testphp.vulnweb.com with extra_env: None
+[2026-05-17 14:16:51,390: INFO/ForkPoolWorker-1] K8s job created: zap-scan-1779007611
+[2026-05-17 14:16:51,390: INFO/ForkPoolWorker-1] Waiting for K8s job zap-scan-1779007611...
+[2026-05-17 14:16:53,218: ERROR/ForkPoolWorker-1] Error fetching logs from pod zap-scan-1779007611-mjrql: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '91128ff6-a0eb-4cf8-bc41-ad095411fe0a', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:46:53 GMT', 'Content-Length': '208'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"zap\" in pod \"zap-scan-1779007611-mjrql\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:16:58,449: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-17 14:16:58,450: ERROR/ForkPoolWorker-1] Model deepseek-ai/deepseek-v3.1-terminus is unavailable. Adding to blacklist.
+[2026-05-17 14:20:50,775: INFO/MainProcess] Task app.workers.main.run_scan_task[824ce231-7d16-4665-a6a6-db600bce11ab] received
+[2026-05-17 14:22:00,732: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 14:22:00,733: INFO/ForkPoolWorker-1] Retrying request to /chat/completions in 0.427298 seconds
+[2026-05-17 14:25:10,184: INFO/MainProcess] Task app.workers.main.run_scan_task[9c69923e-547a-4e1e-8fd6-8b5040f4386b] received
+[2026-05-17 14:25:59,743: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-05-17 14:25:59,776: ERROR/ForkPoolWorker-1] Error in scan task: UPDATE statement on table 'scans' expected to update 1 row(s); 0 were matched.
+[2026-05-17 14:25:59,842: ERROR/ForkPoolWorker-1] Task app.workers.main.run_scan_task[b58cce0c-9234-4b69-a556-4f5ae08a45bb] raised unexpected: ObjectDeletedError("Instance '<Scan at 0x7f758374dfd0>' has been deleted, or its row is otherwise not present.")
+Traceback (most recent call last):
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/app/workers/main.py", line 209, in run_scan_task
+    db.commit()
+    ~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 85, in save_obj
+    _emit_update_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        update,
+        ^^^^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 948, in _emit_update_statements
+    raise orm_exc.StaleDataError(
+    ...<3 lines>...
+    )
+sqlalchemy.orm.exc.StaleDataError: UPDATE statement on table 'scans' expected to update 1 row(s); 0 were matched.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/celery/app/trace.py", line 585, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ~~~^^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/celery/app/trace.py", line 858, in __protected_call__
+    return self.run(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/app/workers/main.py", line 241, in run_scan_task
+    db.commit()
+    ~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 85, in save_obj
+    _emit_update_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        update,
+        ^^^^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 781, in _emit_update_statements
+    ) in groupby(
+         ~~~~~~~^
+        update,
+        ^^^^^^^
+    ...<6 lines>...
+        ),
+        ^^
+    ):
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 577, in _collect_update_commands
+    history = state.manager[propkey].impl.get_history(
+        state, state_dict, attributes.PASSIVE_OFF
+    )
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/attributes.py", line 1265, in get_history
+    current = self.get(state, dict_, passive=passive)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/attributes.py", line 1096, in get
+    value = self._fire_loader_callables(state, key, passive)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/attributes.py", line 1126, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state.py", line 828, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/loading.py", line 1686, in load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<Scan at 0x7f758374dfd0>' has been deleted, or its row is otherwise not present.
+[2026-05-17 14:25:59,886: ERROR/ForkPoolWorker-1] Scan 65 not found
+[2026-05-17 14:25:59,889: INFO/ForkPoolWorker-1] Task app.workers.main.run_scan_task[824ce231-7d16-4665-a6a6-db600bce11ab] succeeded in 0.007134357999916574s: None
+[2026-05-17 14:25:59,908: INFO/ForkPoolWorker-1] Loading local K8s config from /run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/k3s_config.yaml...
+[2026-05-17 14:25:59,916: INFO/ForkPoolWorker-1] Kubernetes API successfully initialized.
+[2026-05-17 14:25:59,920: INFO/ForkPoolWorker-1] Creating scan job: nmap for http://testphp.vulnweb.com with extra_env: None
+[2026-05-17 14:25:59,950: INFO/ForkPoolWorker-1] K8s job created: nmap-scan-1779008159
+[2026-05-17 14:25:59,950: INFO/ForkPoolWorker-1] Waiting for K8s job nmap-scan-1779008159...
+[2026-05-17 14:26:01,116: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'a8fa7046-fdf5-4bcd-a785-31e0e2e93b2f', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:01 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:03,134: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '9063f314-3c15-4c50-ac52-6fe5893f7b3b', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:03 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:05,149: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'e87b9071-5c4e-4c0b-99e2-0040b3d27f73', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:05 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:07,168: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '763a56dc-4b42-41e6-8811-78aad4f23db3', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:07 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:09,187: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'f3479d59-6e02-4a75-88b1-eaf1b1d275e9', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:09 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:11,202: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '32706d7b-9ed2-40bd-ab44-301d946559f1', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:11 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:13,218: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779008159-c5bvs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'b849d673-eada-4ad3-8c68-71325b52121f', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 08:56:13 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779008159-c5bvs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:26:17,568: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-17 14:26:17,571: ERROR/ForkPoolWorker-1] Model deepseek-ai/deepseek-v3.1-terminus is unavailable. Adding to blacklist.
+[2026-05-17 14:27:54,398: INFO/MainProcess] Task app.workers.main.run_scan_task[b1bec7ed-0c50-454d-ae17-44bafb51999f] received
+[2026-05-17 14:31:19,737: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 14:31:19,738: INFO/ForkPoolWorker-1] Retrying request to /chat/completions in 0.378705 seconds
+[2026-05-17 14:36:22,142: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 14:36:22,144: INFO/ForkPoolWorker-1] Retrying request to /chat/completions in 0.811769 seconds
+[2026-05-17 14:40:45,658: INFO/MainProcess] Task app.workers.main.run_scan_task[5a3868e3-586b-4252-a199-5e4a19aac4aa] received
+[2026-05-17 14:41:25,205: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 14:41:25,246: ERROR/ForkPoolWorker-1] NVIDIA API failure for qwen/qwen3.5-397b-a17b: Error code: 504
+[2026-05-17 14:41:25,532: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-17 14:41:25,539: ERROR/ForkPoolWorker-1] Model meta/llama-3.1-405b-instruct-v1 is unavailable. Adding to blacklist.
+[2026-05-17 14:43:48,592: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-05-17 14:43:48,718: ERROR/ForkPoolWorker-1] Error in scan task: UPDATE statement on table 'scans' expected to update 1 row(s); 0 were matched.
+[2026-05-17 14:43:49,038: ERROR/ForkPoolWorker-1] Task app.workers.main.run_scan_task[9c69923e-547a-4e1e-8fd6-8b5040f4386b] raised unexpected: ObjectDeletedError("Instance '<Scan at 0x7f75837ca490>' has been deleted, or its row is otherwise not present.")
+Traceback (most recent call last):
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/app/workers/main.py", line 209, in run_scan_task
+    db.commit()
+    ~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 85, in save_obj
+    _emit_update_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        update,
+        ^^^^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 948, in _emit_update_statements
+    raise orm_exc.StaleDataError(
+    ...<3 lines>...
+    )
+sqlalchemy.orm.exc.StaleDataError: UPDATE statement on table 'scans' expected to update 1 row(s); 0 were matched.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/celery/app/trace.py", line 585, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ~~~^^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/celery/app/trace.py", line 858, in __protected_call__
+    return self.run(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/app/workers/main.py", line 241, in run_scan_task
+    db.commit()
+    ~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1311, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 1286, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 85, in save_obj
+    _emit_update_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        update,
+        ^^^^^^^
+    )
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 781, in _emit_update_statements
+    ) in groupby(
+         ~~~~~~~^
+        update,
+        ^^^^^^^
+    ...<6 lines>...
+        ),
+        ^^
+    ):
+    ^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/persistence.py", line 577, in _collect_update_commands
+    history = state.manager[propkey].impl.get_history(
+        state, state_dict, attributes.PASSIVE_OFF
+    )
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/attributes.py", line 1265, in get_history
+    current = self.get(state, dict_, passive=passive)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/attributes.py", line 1096, in get
+    value = self._fire_loader_callables(state, key, passive)
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/attributes.py", line 1126, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/state.py", line 828, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/venv/lib/python3.13/site-packages/sqlalchemy/orm/loading.py", line 1686, in load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<Scan at 0x7f75837ca490>' has been deleted, or its row is otherwise not present.
+[2026-05-17 14:43:49,166: INFO/ForkPoolWorker-1] Loading local K8s config from /run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/k3s_config.yaml...
+[2026-05-17 14:43:49,209: INFO/ForkPoolWorker-1] Kubernetes API successfully initialized.
+[2026-05-17 14:43:49,213: INFO/ForkPoolWorker-1] Creating scan job: nmap for testphp.vulnweb.com with extra_env: None
+[2026-05-17 14:43:49,264: INFO/ForkPoolWorker-1] K8s job created: nmap-scan-1779009229
+[2026-05-17 14:43:49,264: INFO/ForkPoolWorker-1] Waiting for K8s job nmap-scan-1779009229...
+[2026-05-17 14:43:51,127: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779009229-mt9w5: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'fa40609b-78ae-4446-90ed-56a2e1b019e7', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:13:51 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779009229-mt9w5\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:43:53,140: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779009229-mt9w5: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'e8f6ae63-8e3b-4b56-89d7-c77ee784e1e2', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:13:53 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779009229-mt9w5\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:43:55,151: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779009229-mt9w5: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '9667aff0-768e-4a99-b572-15ce178aec9b', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:13:55 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779009229-mt9w5\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:43:57,160: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779009229-mt9w5: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': 'ae6d4f55-1cd3-4792-ac49-b7d0577e8384', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:13:57 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779009229-mt9w5\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:43:59,170: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779009229-mt9w5: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '22f4860c-3fc1-4da7-bd94-7005dbcd8e62', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:13:59 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779009229-mt9w5\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:44:01,179: ERROR/ForkPoolWorker-1] Error fetching logs from pod nmap-scan-1779009229-mt9w5: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '432018e4-b90a-48f4-83cd-2f3f3b791eed', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:14:01 GMT', 'Content-Length': '210'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"nmap\" in pod \"nmap-scan-1779009229-mt9w5\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:44:23,522: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-17 14:44:23,522: ERROR/ForkPoolWorker-1] Model deepseek-ai/deepseek-v3.1-terminus is unavailable. Adding to blacklist.
+[2026-05-17 14:45:19,765: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-05-17 14:45:19,811: INFO/ForkPoolWorker-1] No webhook URL configured for notifications.
+[2026-05-17 14:45:19,817: INFO/ForkPoolWorker-1] Task app.workers.main.run_scan_task[b1bec7ed-0c50-454d-ae17-44bafb51999f] succeeded in 90.68815261000009s: None
+[2026-05-17 14:45:19,826: INFO/ForkPoolWorker-1] Loading local K8s config from /run/media/anon/mint/home/anon_mint/sem6_projects/devops/backend/k3s_config.yaml...
+[2026-05-17 14:45:19,830: INFO/ForkPoolWorker-1] Kubernetes API successfully initialized.
+[2026-05-17 14:45:19,832: INFO/ForkPoolWorker-1] Creating scan job: zap for http://testphp.vulnweb.com with extra_env: None
+[2026-05-17 14:45:19,842: INFO/ForkPoolWorker-1] K8s job created: zap-scan-1779009319
+[2026-05-17 14:45:19,842: INFO/ForkPoolWorker-1] Waiting for K8s job zap-scan-1779009319...
+[2026-05-17 14:45:21,096: ERROR/ForkPoolWorker-1] Error fetching logs from pod zap-scan-1779009319-45zhs: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Audit-Id': '8cfb9873-e490-4962-be3f-23f4afd1e130', 'Cache-Control': 'no-cache, private', 'Content-Type': 'application/json', 'Date': 'Sun, 17 May 2026 09:15:21 GMT', 'Content-Length': '208'})
+HTTP response body: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"container \"zap\" in pod \"zap-scan-1779009319-45zhs\" is waiting to start: ContainerCreating","reason":"BadRequest","code":400}
+
+
+[2026-05-17 14:45:25,311: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-17 14:45:25,312: ERROR/ForkPoolWorker-1] Model deepseek-ai/deepseek-v3.1-terminus is unavailable. Adding to blacklist.
+[2026-05-17 14:50:27,517: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 14:50:27,520: INFO/ForkPoolWorker-1] Retrying request to /chat/completions in 0.449819 seconds
+[2026-05-17 14:55:29,986: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 14:55:29,989: INFO/ForkPoolWorker-1] Retrying request to /chat/completions in 0.844329 seconds
+[2026-05-17 15:00:33,030: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-05-17 15:00:33,031: ERROR/ForkPoolWorker-1] NVIDIA API failure for qwen/qwen3.5-397b-a17b: Error code: 504
+[2026-05-17 15:00:33,159: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+[2026-05-17 15:00:33,160: ERROR/ForkPoolWorker-1] Model meta/llama-3.1-405b-instruct-v1 is unavailable. Adding to blacklist.
+[2026-05-17 15:02:56,007: INFO/ForkPoolWorker-1] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-05-17 15:02:56,036: INFO/ForkPoolWorker-1] No webhook URL configured for notifications.
+[2026-05-17 15:02:56,041: INFO/ForkPoolWorker-1] Task app.workers.main.run_scan_task[5a3868e3-586b-4252-a199-5e4a19aac4aa] succeeded in 1056.221846542s: None
+
+worker: Warm shutdown (MainProcess)

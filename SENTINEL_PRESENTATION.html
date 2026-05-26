@@ -1,0 +1,157 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Sentinel | Autonomous DevSecOps</title>
+
+		<!-- Reveal.js Core CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+		
+		<!-- Theme: Night (dark, sleek) -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/night.min.css" id="theme">
+
+		<!-- Syntax highlighting for code blocks -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/monokai.min.css">
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+                <!-- Slide 1 -->
+				<section>
+                    <h2>SENTINEL</h2>
+                    <h3 style="color: #4ade80;">AI-Powered Autonomous Security Operations</h3>
+                    <div style="margin-top: 50px; font-size: 0.8em;">
+                        <p><strong>Presented by:</strong> Sujeet Kumar</p>
+                        <p><strong>Roll No:</strong> 08 | <strong>Section:</strong> 4OM61</p>
+                        <p><strong>Reg Number:</strong> 12303890</p>
+                    </div>
+                </section>
+
+                <!-- Slide 2 -->
+				<section>
+                    <h2>Project Objective</h2>
+                    <ul style="line-height: 1.8;">
+                        <li class="fragment">Automate vulnerability scanning using Kubernetes-native Jobs.</li>
+                        <li class="fragment">Implement an AI Consensus Engine for high-fidelity remediation.</li>
+                        <li class="fragment">Provide a "Single Pane of Glass" for organization-wide security observability.</li>
+                    </ul>
+                </section>
+
+                <!-- Slide 3 -->
+                <section>
+                    <h2>The Target Environment</h2>
+                    <p style="color: #94a3b8;"><strong>Modern Cloud-Native Infrastructure</strong></p>
+                    <ul style="line-height: 1.8;">
+                        <li>Kubernetes Clusters (K3s/K8s).</li>
+                        <li>Dockerized Microservices.</li>
+                        <li>Dynamic CI/CD Pipelines requiring <strong>"Shift-Left"</strong> security.</li>
+                    </ul>
+                </section>
+
+                <!-- Slide 4 -->
+                <section>
+                    <section>
+                        <h2>Vulnerability Discovery</h2>
+                        <p>Integrated multi-layer scanning orchestration:</p>
+                        <ul style="font-size: 0.9em; line-height: 1.6;">
+                            <li class="fragment"><strong>Network:</strong> Nmap <span style="color: #f43f5e;">(Service Auditing)</span></li>
+                            <li class="fragment"><strong>Container:</strong> Trivy <span style="color: #f43f5e;">(CVE Identification)</span></li>
+                            <li class="fragment"><strong>Web:</strong> OWASP ZAP <span style="color: #f43f5e;">(DAST Security Auditing)</span></li>
+                            <li class="fragment"><strong>Active:</strong> Pentest Engine <span style="color: #f43f5e;">(Exploitation Testing)</span></li>
+                        </ul>
+                        <p style="font-size: 0.6em; color: #64748b; margin-top: 20px;">↓ Scroll down for scanner orchestration details ↓</p>
+                    </section>
+                    
+                    <section>
+                        <h3>Kubernetes Orchestration</h3>
+                        <p>Service: <code>KubernetesService</code></p>
+                        <pre><code data-trim data-noescape class="language-python">
+# Ephemeral Job Creation Logic
+container = client.V1Container(
+    name="scanner-job",
+    image="aquasec/trivy",
+    args=["image", "--format", "json", target]
+)
+                        </code></pre>
+                        <div style="font-size: 0.65em; text-align: left; margin: 0 auto; width: 80%;">
+                            <p><strong>How it works:</strong></p>
+                            <ul>
+                                <li>Sentinel spins up an isolated, short-lived pod for every scan.</li>
+                                <li>Ensures zero cross-contamination between targets.</li>
+                                <li>Logs are streamed directly to the centralized database.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </section>
+
+                <section>
+                    <h2>AI Intelligence Layer</h2>
+                    <p>Powered by the <code>ConsensusService</code></p>
+                    <pre><code data-trim data-noescape class="language-python">
+# Multi-Model Reasoning Engine
+prompt = f"Analyze scan results for {target}:\n{raw_data}"
+response = await consensus_engine.analyze(
+    models=["Llama-3", "GPT-4o", "Claude-3.5"]
+)
+                    </code></pre>
+                    <p style="font-size: 0.8em;">Sentinel compares findings from multiple LLMs to filter false positives and provide 100% accurate code patches.</p>
+                </section>
+
+                <section>
+                    <h2>The Impact: Dashboard</h2>
+                    <div style="font-size: 0.7em; text-align: left; margin: 0 auto; width: 85%;">
+                        <p>Key Observability Metrics:</p>
+                        <ul>
+                            <li><strong>Security Posture Score:</strong> Real-time risk assessment.</li>
+                            <li><strong>Critical Vulnerabilities:</strong> Immediate breakdown of high-risk CVEs.</li>
+                            <li><strong>Remediation Playbooks:</strong> One-click generation of fix guides.</li>
+                            <li><strong>Live Job Tracking:</strong> Visualizing the K8s scan lifecycle.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Slide 7 -->
+                <section>
+                    <h2>Remediation</h2>
+                    <p style="font-size: 0.8em;">Sentinel doesn't just find bugs; it provides the <strong>Code Fix</strong>.</p>
+                    <pre><code data-trim data-noescape class="language-markdown">
+### [AI Remediation Guide]
+**Finding:** Hardcoded API Key in app.js
+**Fix:** Move key to K8s Secrets and use env variables.
+**Code Patch:**
+```javascript
+const apiKey = process.env.VULN_APP_KEY;
+```
+                    </code></pre>
+                    <p class="fragment" style="color: #4ade80; font-size: 0.7em;">
+                        * This automated guide is delivered to the dashboard the moment a scan completes.
+                    </p>
+                </section>
+
+                <!-- Slide 8 -->
+                <section>
+                    <h2>Conclusion</h2>
+                    <ul style="line-height: 1.8;">
+                        <li>Autonomous security is the future of DevOps.</li>
+                        <li>AI drastically reduces "Time-to-Remediate".</li>
+                        <li>Sentinel makes "Security-as-Code" a reality.</li>
+                    </ul>
+                    <h3 style="margin-top: 40px; color: #38bdf8;">Questions?</h3>
+                </section>
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+                transition: 'slide',
+				plugins: [ RevealHighlight ]
+			});
+		</script>
+	</body>
+</html>
