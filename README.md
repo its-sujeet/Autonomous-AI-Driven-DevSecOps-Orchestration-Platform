@@ -43,6 +43,27 @@ graph TD
 
 ---
 
+## 📸 Platform Previews
+
+<div align="center">
+  <img src="report_screenshots/01_login_page.png" width="800" alt="Login Page"/>
+  <br/><i>Secure Login Dashboard</i><br/><br/>
+  
+  <img src="report_screenshots/02_dashboard.png" width="800" alt="Main Dashboard"/>
+  <br/><i>Main Sentinel Dashboard</i><br/><br/>
+
+  <img src="report_screenshots/03_scans_list.png" width="800" alt="Scans List"/>
+  <br/><i>Active & Historical Scans List</i><br/><br/>
+
+  <img src="report_screenshots/04_scan_details_logs.png" width="800" alt="Scan Details & Logs"/>
+  <br/><i>Detailed Scan Logs and Analysis</i><br/><br/>
+
+  <img src="report_screenshots/05_findings_remediation.png" width="800" alt="Findings & Remediation"/>
+  <br/><i>AI-Driven Remediation Steps</i><br/><br/>
+</div>
+
+---
+
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
